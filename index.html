@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDIL Datos | IIEP UBA-CONICET</title>
+<meta name="description" content="Tableros interactivos de los informes de EDIL (IIEP UBA-CONICET) sobre empleo, informalidad y salarios en Argentina.">
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/edil.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='26' height='6' rx='3' fill='%23EE6362'/%3E%3Crect x='2' y='13' width='17' height='6' rx='3' fill='%23F1A960'/%3E%3Crect x='2' y='22' width='26' height='6' rx='3' fill='%2327587A'/%3E%3C/svg%3E">
+<!-- Contador de visitas (GoatCounter): ver LEEME.md
+  <script data-goatcounter="https://EDIL.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="EDIL Datos, portada">
+      <svg viewBox="0 0 34 30" aria-hidden="true"><rect x="0" y="0" width="34" height="8" rx="4" fill="#EE6362"/><rect x="0" y="11" width="22" height="8" rx="4" fill="#F1A960"/><rect x="0" y="22" width="34" height="8" rx="4" fill="#27587A"/></svg>
+      <b>EDIL</b><span>Datos<br>IIEP UBA-CONICET</span>
+    </a>
+    <div class="reports" aria-label="Informes">
+      <a data-r="inf" href="informalidad/index.html">Informalidad</a>
+      <a data-r="for" href="formal/index.html">Empleo formal</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap portal-hero">
+    <h1>Datos sobre trabajo, empleo e ingresos en Argentina</h1>
+    <p>Tableros interactivos de los informes del Área de Empleo, Distribución e Instituciones Laborales (EDIL) del IIEP, UBA-CONICET. Elegí un informe para explorar sus datos.</p>
+  </section>
+  <section class="wrap rcards" aria-label="Informes disponibles">
+    <a class="rcard inf" href="informalidad/index.html">
+      <div class="top2">
+        <div class="tag">Informe trimestral</div>
+        <h2>Empleo informal y pobreza laboral</h2>
+        <div class="big" id="c-inf">45,0%</div>
+        <div class="lab" id="c-inf-l">de las personas ocupadas trabaja en la informalidad</div>
+        <div class="viz p10" id="c-inf-v" aria-hidden="true"></div>
+      </div>
+      <div class="bot"><span>Fuente: EPH-INDEC</span><span>Ver tablero</span></div>
+    </a>
+    <a class="rcard for" href="formal/index.html">
+      <div class="top2">
+        <div class="tag">Informe mensual</div>
+        <h2>Empleo asalariado formal y remuneraciones</h2>
+        <div class="big" id="c-for">&nbsp;</div>
+        <div class="lab" id="c-for-l">asalariados registrados</div>
+        <div class="viz m24" id="c-for-v" aria-hidden="true"></div>
+      </div>
+      <div class="bot"><span>Fuente: SIPA, INDEC</span><span>Ver tablero</span></div>
+    </a>
+    <div class="rcard soon">
+      <div class="top2">
+        <div class="tag">Próximamente</div>
+        <h2>Nuevos informes de EDIL</h2>
+        <p class="lab" style="margin-top:16px">Este portal va a sumar otros tableros del área.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET</div>
+    <div><b>Seguinos</b><br><a href="https://x.com/edil_iiep">X: @edil_iiep</a><br><a href="https://www.instagram.com/edil_iiep">Instagram: @edil_iiep</a></div>
+    <div><b>Más información</b><br><a href="https://economicas.uba.ar/iiep/edil">economicas.uba.ar/iiep/edil</a></div>
+  </div>
+</footer>
+<script src="assets/vendor/d3.min.js"></script>
+<script>
+{
+  const nf1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf2 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const MESL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const ORD = ["primer","segundo","tercer","cuarto"];
+  const parse = t => d3.dsvFormat(";").parse(t.replace(/^﻿/, ""));
+  const pills = (el, n) => { el.innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < n ? "f" : ""}"></i>`).join(""); };
+  pills(document.getElementById("c-inf-v"), 45);
+  d3.text("informalidad/data/informalidad.csv").then(t => {
+    const r = parse(t).filter(d => d.indicador === "incidencia" && d.variable === "categ_ocupacional" && d.categoria === "Total").sort((a, b) => a.periodo < b.periodo ? -1 : 1).pop();
+    if (!r) return;
+    const v = +r.valor;
+    document.getElementById("c-inf").textContent = nf1.format(v) + "%";
+    document.getElementById("c-inf-l").textContent = `de las personas ocupadas trabajaba en la informalidad en el ${ORD[+r.periodo.slice(5) - 1]} trimestre de ${r.periodo.slice(0, 4)}`;
+    pills(document.getElementById("c-inf-v"), Math.round(v));
+  }).catch(() => {});
+  d3.text("formal/data/formal.csv").then(t => {
+    const rows = parse(t);
+    const s = cat => rows.filter(d => d.indicador === "empleo" && d.serie === "modalidad" && d.categoria === cat).sort((a, b) => a.periodo < b.periodo ? -1 : 1).map(d => ({ p: d.periodo, v: +d.valor }));
+    const as = s("Asalariados"), pr = s("Privado");
+    const L = as[as.length - 1], P = as[as.length - 2];
+    document.getElementById("c-for").textContent = nf2.format(L.v / 1000) + " M";
+    const d = L.v - P.v;
+    document.getElementById("c-for-l").textContent = `asalariados registrados en ${MESL[+L.p.slice(5) - 1]} de ${L.p.slice(0, 4)} (${d < 0 ? "−" : "+"}${nf1.format(Math.abs(d))} mil en el mes)`;
+    const last24 = pr.slice(-25);
+    document.getElementById("c-for-v").innerHTML = last24.slice(1).map((x, i) => { const c = (x.v / last24[i].v - 1) * 100; return `<i class="${Math.abs(c) < 0.05 ? "" : c > 0 ? "up" : "dn"}"></i>`; }).join("");
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

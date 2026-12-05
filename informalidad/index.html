@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informalidad laboral | EDIL Datos</title>
+<meta name="description" content="Tablero interactivo del informe trimestral de EDIL (IIEP UBA-CONICET) sobre empleo informal y pobreza laboral en Argentina, con datos de la EPH-INDEC.">
+<link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/edil.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='26' height='6' rx='3' fill='%23EE6362'/%3E%3Crect x='2' y='13' width='17' height='6' rx='3' fill='%23F1A960'/%3E%3Crect x='2' y='22' width='26' height='6' rx='3' fill='%2327587A'/%3E%3C/svg%3E">
+<!--
+  Contador de visitas (GoatCounter). No usa cookies y no muestra nada al visitante.
+  1) Crear la cuenta en https://www.goatcounter.com con el código "edil" (o el que prefieran).
+  2) Quitar los signos de comentario de la línea siguiente y reemplazar EDIL por el código elegido.
+  <script data-goatcounter="https://EDIL.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</head>
+<body data-informe="informalidad">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-nav_inicio" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-nav_explorar" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol><symbol id="i-nav_series" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM200,176a8,8,0,0,1,0,16H56a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v62.92l34.88-29.07a8,8,0,0,1,9.56-.51l43,28.69,43.41-36.18a8,8,0,0,1,10.24,12.3l-48,40a8,8,0,0,1-9.56.51l-43-28.69L64,155.75V176Z"/></symbol><symbol id="i-nav_territorio" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z"/></symbol><symbol id="i-nav_ingresos" viewBox="0 0 256 256"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM56,146.87C36.41,141.4,24,132.39,24,124V109.93c8.16,5.78,19.09,10.44,32,13.57Zm80-23.37c12.91-3.13,23.84-7.79,32-13.57V124c0,8.39-12.41,17.4-32,22.87Zm-16,71.37C100.41,189.4,88,180.39,88,172v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41Zm0-44.62A163,163,0,0,1,96,152a163,163,0,0,1-24-1.75V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54Zm64,48a165.45,165.45,0,0,1-48,0V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54ZM232,172c0,8.39-12.41,17.4-32,22.87V171.5c12.91-3.13,23.84-7.79,32-13.57Z"/></symbol><symbol id="i-nav_al" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a15.92,15.92,0,0,0-6.24-2.23l-22.82-3.08a16.11,16.11,0,0,0-16,7.86h-8.72l-3.8-7.86a15.91,15.91,0,0,0-11-8.67l-8-1.73L96.14,104h16.71a16.06,16.06,0,0,0,7.73-2l12.25-6.76a16.62,16.62,0,0,0,3-2.14l26.91-24.34A15.93,15.93,0,0,0,166,49.1l-.36-.65A88.11,88.11,0,0,1,216,128ZM40,128a87.53,87.53,0,0,1,8.54-37.8l11.34,30.27a16,16,0,0,0,11.62,10l21.43,4.61L96.74,143a16.09,16.09,0,0,0,14.4,9h1.48l-7.23,16.23a16,16,0,0,0,2.86,17.37l.14.14L128,205.94l-1.94,10A88.11,88.11,0,0,1,40,128Z"/></symbol><symbol id="i-nav_met" viewBox="0 0 256 256"><path d="M232,48H168a32,32,0,0,0-32,32v87.73a8.17,8.17,0,0,1-7.47,8.25,8,8,0,0,1-8.53-8V80A32,32,0,0,0,88,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,23.94,7.9,7.9,0,0,0,5.12,7.55A8,8,0,0,0,136,232a24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM208,168H168.27a8.17,8.17,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h39.73a8.17,8.17,0,0,1,8.25,7.47A8,8,0,0,1,208,168Zm0-32H168.27a8.17,8.17,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h39.73a8.17,8.17,0,0,1,8.25,7.47A8,8,0,0,1,208,136Zm0-32H168.27A8.17,8.17,0,0,1,160,96.53,8,8,0,0,1,168,88h39.73A8.17,8.17,0,0,1,216,95.47,8,8,0,0,1,208,104Z"/></symbol><symbol id="i-asal" viewBox="0 0 256 256"><path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"/></symbol><symbol id="i-cp" viewBox="0 0 256 256"><path d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80v28a4,4,0,0,0,4,4H64V96.27A8.17,8.17,0,0,1,71.47,88,8,8,0,0,1,80,96v16h96V96.27A8.17,8.17,0,0,1,183.47,88,8,8,0,0,1,192,96v16h44a4,4,0,0,0,4-4V80A16,16,0,0,0,224,64Zm-64,0H96V56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm80,68v60a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V132a4,4,0,0,1,4-4H64v16a8,8,0,0,0,8.53,8A8.17,8.17,0,0,0,80,143.73V128h96v16a8,8,0,0,0,8.53,8,8.17,8.17,0,0,0,7.47-8.25V128h44A4,4,0,0,1,240,132Z"/></symbol><symbol id="i-patron" viewBox="0 0 256 256"><path d="M239.73,208H224V96a16,16,0,0,0-16-16H164a4,4,0,0,0-4,4V208H144V32.41a16.43,16.43,0,0,0-6.16-13,16,16,0,0,0-18.72-.69L39.12,72A16,16,0,0,0,32,85.34V208H16.27A8.18,8.18,0,0,0,8,215.47,8,8,0,0,0,16,224H240a8,8,0,0,0,8-8.53A8.18,8.18,0,0,0,239.73,208ZM76,184a8,8,0,0,1-8.53,8A8.18,8.18,0,0,1,60,183.72V168.27A8.19,8.19,0,0,1,67.47,160,8,8,0,0,1,76,168Zm0-56a8,8,0,0,1-8.53,8A8.19,8.19,0,0,1,60,127.72V112.27A8.19,8.19,0,0,1,67.47,104,8,8,0,0,1,76,112Zm40,56a8,8,0,0,1-8.53,8,8.18,8.18,0,0,1-7.47-8.26V168.27a8.19,8.19,0,0,1,7.47-8.26,8,8,0,0,1,8.53,8Zm0-56a8,8,0,0,1-8.53,8,8.19,8.19,0,0,1-7.47-8.26V112.27a8.19,8.19,0,0,1,7.47-8.26,8,8,0,0,1,8.53,8Z"/></symbol><symbol id="i-personas" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol><symbol id="i-industria" viewBox="0 0 256 256"><path d="M232,208h-8V136c0-.05,0-.09,0-.14s0-.29,0-.43,0-.28,0-.41a.76.76,0,0,0,0-.15l-15-105.13A16.08,16.08,0,0,0,193.06,16H174.94A16.08,16.08,0,0,0,159.1,29.74l-11.56,80.91L108.8,81.6A8,8,0,0,0,96,88v32L44.8,81.6A8,8,0,0,0,32,88V208H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16ZM108,184H80a8,8,0,0,1,0-16h28a8,8,0,0,1,0,16Zm68,0H148a8,8,0,0,1,0-16h28a8,8,0,0,1,0,16Zm-5.33-56-8.53-6.4L174.94,32h18.12l13.72,96Z"/></symbol><symbol id="i-construccion" viewBox="0 0 256 256"><path d="M152,152H104V40a16,16,0,0,1,16-16h16a16,16,0,0,1,16,16Zm72,16H32a16,16,0,0,0-16,16v8a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16v-8A16,16,0,0,0,224,168Zm0-20V136a96.44,96.44,0,0,0-50.11-84.31A4,4,0,0,0,168,55.22V152h52A4,4,0,0,0,224,148ZM36,152H88V55.22a4,4,0,0,0-5.89-3.53A96.44,96.44,0,0,0,32,136v12A4,4,0,0,0,36,152Z"/></symbol><symbol id="i-comercio" viewBox="0 0 256 256"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></symbol><symbol id="i-transporte" viewBox="0 0 256 256"><path d="M255.43,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A8.13,8.13,0,0,0,255.43,117ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208ZM32,136V72H176v64Zm160,72a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm0-96V88h34.58l9.6,24Z"/></symbol><symbol id="i-financieros" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm12,152h-4v8a8,8,0,0,1-16,0v-8H104a8,8,0,0,1,0-16h36a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h4V72a8,8,0,0,1,16,0v8h16a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24a28,28,0,0,1,0,56Z"/></symbol><symbol id="i-personales" viewBox="0 0 256 256"><path d="M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56Zm-10.9,27.15-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z"/></symbol><symbol id="i-domestico" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-publico" viewBox="0 0 256 256"><path d="M248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208ZM16.3,98.18a8,8,0,0,1,3.51-9l104-64a8,8,0,0,1,8.38,0l104,64A8,8,0,0,1,232,104H208v64h16a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H48V104H24A8,8,0,0,1,16.3,98.18ZM144,160a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Zm-48,0a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Z"/></symbol><symbol id="i-otros" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.13,104.13,0,0,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></symbol><symbol id="i-t1" viewBox="0 0 256 256"><path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"/></symbol><symbol id="i-t2" viewBox="0 0 256 256"><path d="M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z"/></symbol><symbol id="i-t3" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol><symbol id="i-mujer" viewBox="0 0 256 256"><path d="M128,144a40,40,0,1,1,40-40A40,40,0,0,1,128,144ZM216,40V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24H200A16,16,0,0,1,216,40ZM136,176V159.42a56,56,0,1,0-16,0V176H96a8,8,0,0,0,0,16h24v16a8,8,0,0,0,16,0V192h24a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-hombre" viewBox="0 0 256 256"><path d="M152,140a36,36,0,1,1-36-36A36,36,0,0,1,152,140ZM216,40V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24H200A16,16,0,0,1,216,40ZM192,72a8,8,0,0,0-8-8H152a8,8,0,0,0,0,16h12.69l-18,18A52.08,52.08,0,1,0,158,109.35l18-18V104a8,8,0,0,0,16,0Z"/></symbol><symbol id="i-download" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,168,96H136V32a8,8,0,0,0-16,0V96H88a8,8,0,0,0-5.66,13.66Z"/></symbol><symbol id="i-link" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM144.56,173.66l-21.45,21.45a44,44,0,0,1-62.22-62.22l21.45-21.46a8,8,0,0,1,11.32,11.31L72.2,144.2a28,28,0,0,0,39.6,39.6l21.45-21.46a8,8,0,0,1,11.31,11.32Zm-34.9-16a8,8,0,0,1-11.32-11.32l48-48a8,8,0,0,1,11.32,11.32Zm85.45-34.55-21.45,21.45a8,8,0,0,1-11.32-11.31L183.8,111.8a28,28,0,0,0-39.6-39.6L122.74,93.66a8,8,0,0,1-11.31-11.32l21.46-21.45a44,44,0,0,1,62.22,62.22Z"/></symbol><symbol id="i-table" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></symbol><symbol id="i-bubbles" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM188,72a12,12,0,1,1-12,12A12,12,0,0,1,188,72Zm0,56a12,12,0,1,1-12,12A12,12,0,0,1,188,128Zm-40-16a12,12,0,1,1-12,12A12,12,0,0,1,148,112ZM124,72a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm-24,56a12,12,0,1,1-12,12A12,12,0,0,1,100,128Zm100,64H56a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0V176H200a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-grid" viewBox="0 0 256 256"><path d="M216,56v60a4,4,0,0,1-4,4H136V44a4,4,0,0,1,4-4h60A16,16,0,0,1,216,56ZM116,40H56A16,16,0,0,0,40,56v60a4,4,0,0,0,4,4h76V44A4,4,0,0,0,116,40Zm96,96H136v76a4,4,0,0,0,4,4h60a16,16,0,0,0,16-16V140A4,4,0,0,0,212,136ZM40,140v60a16,16,0,0,0,16,16h60a4,4,0,0,0,4-4V136H44A4,4,0,0,0,40,140Z"/></symbol><symbol id="i-rows" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,184H64a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Zm120,96H104a8,8,0,0,1,0-16h88a8,8,0,0,1,0,16Zm0-48H104a8,8,0,0,1,0-16h88a8,8,0,0,1,0,16Zm0-48H104a8,8,0,0,1,0-16h88a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-arrow" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></symbol></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="EDIL Datos, portada">
+      <svg viewBox="0 0 34 30" aria-hidden="true"><rect x="0" y="0" width="34" height="8" rx="4" fill="#EE6362"/><rect x="0" y="11" width="22" height="8" rx="4" fill="#F1A960"/><rect x="0" y="22" width="34" height="8" rx="4" fill="#27587A"/></svg>
+      <b>EDIL</b><span>Datos<br>IIEP UBA-CONICET</span>
+    </a>
+    <div class="reports" aria-label="Informes">
+      <a data-r="inf" href="index.html" aria-current="page">Informalidad</a>
+      <a data-r="for" href="../formal/index.html">Empleo formal</a>
+    </div>
+  </div>
+  <nav class="sec" aria-label="Secciones">
+    <div class="wrap">
+      <a href="#inicio" data-v="inicio"><svg class="ic" aria-hidden="true"><use href="#i-nav_inicio"/></svg>Lo más nuevo</a>
+      <a href="#explorar" data-v="explorar"><svg class="ic" aria-hidden="true"><use href="#i-nav_explorar"/></svg>Explorar por grupo</a>
+      <a href="#series" data-v="series"><svg class="ic" aria-hidden="true"><use href="#i-nav_series"/></svg>Series históricas</a>
+      <a href="#territorio" data-v="territorio"><svg class="ic" aria-hidden="true"><use href="#i-nav_territorio"/></svg>Aglomerados y regiones</a>
+      <a href="#ingresos" data-v="ingresos"><svg class="ic" aria-hidden="true"><use href="#i-nav_ingresos"/></svg>Ingresos y pobreza</a>
+      <a href="#america-latina" data-v="america-latina"><svg class="ic" aria-hidden="true"><use href="#i-nav_al"/></svg>América Latina</a>
+      <a href="#metodologia" data-v="metodologia"><svg class="ic" aria-hidden="true"><use href="#i-nav_met"/></svg>Metodología</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===================== INICIO ===================== -->
+<section class="view on" id="v-inicio" aria-labelledby="t-inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kick" id="h-kick">Panorama del empleo informal, informe de septiembre de 2026</div>
+        <h1 id="t-inicio">En el segundo trimestre de 2026, 45 de cada 100 personas ocupadas trabajaban en la informalidad</h1>
+        <div class="big"><b id="h-big">45,0%</b><span id="h-delta">1,8 puntos más que un año antes</span></div>
+        <div class="cta">
+          <a href="#explorar">Explorar los datos</a>
+          <a id="h-pdf" href="https://economicas.uba.ar/iiep/wp-content/uploads/Informe-Informalidad-Sep.pdf">Leer el informe (PDF)</a>
+        </div>
+      </div>
+      <div>
+        <div class="pills anim" id="pills" role="img" aria-label="Gráfico de 100 pastillas: 45 representan a personas ocupadas en la informalidad"></div>
+        <div class="pillcap"><span id="pc-a">Cada pastilla es 1 de cada 100 personas ocupadas</span><span id="pc-b">45 informales</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stats" id="kpis"></div>
+      <p class="note" id="kpi-note">Variaciones respecto del mismo trimestre del año anterior. Fuente: EDIL en base a EPH-INDEC.</p>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap grid2">
+      <div>
+        <h2>Cómo evolucionó en los últimos trimestres</h2>
+        <p class="muted" style="margin-top:8px">Tasa de informalidad del total de ocupados y de los asalariados.</p>
+        <div class="legend" id="lg-home"></div>
+        <div class="fig" id="f-home"></div>
+        <p class="note"><a href="#series">Ver la serie de asalariados desde 2003</a></p>
+      </div>
+      <div>
+        <h2 id="wf-t">De dónde salen las 348 mil personas informales más</h2>
+        <p class="muted" style="margin-top:8px" id="wf-sub">Variación interanual de la cantidad de personas informales, por categoría ocupacional.</p>
+        <div class="wf" id="f-wf"></div>
+        <div class="wfl" id="f-wfl"></div>
+        <p class="note" id="wf-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Quiénes son las personas informales</h2>
+      <p class="muted" style="margin:8px 0 22px;max-width:70ch" id="comp-sub">Cómo se reparte el total de personas ocupadas en la informalidad según cada característica.</p>
+      <div class="comp grid2" id="f-comp"></div>
+      <p class="note">Fuente: EDIL en base a EPH-INDEC. <a href="#explorar">Ver la tasa de informalidad de cada grupo</a></p>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Dónde más subió en el último año</h2>
+      <p class="muted" style="margin-top:8px" id="up-sub">Grupos con mayor aumento de la tasa de informalidad, 1T 2026 frente a 1T 2025.</p>
+      <div class="legend"><span><i class="prev"></i><span class="pl-prev">1T 2025</span></span><span><i class="now"></i><span class="pl-now">1T 2026</span></span></div>
+      <div class="rows" id="f-up"></div>
+      <p class="note">Los cortes por grupo usan el primer trimestre porque son los microdatos más recientes disponibles al cierre del informe.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 style="margin-bottom:18px">Seguí explorando</h2>
+      <div class="grid3">
+        <a class="card go" href="#explorar"><svg class="ic" aria-hidden="true"><use href="#i-nav_explorar"/></svg><h3>Explorar por grupo</h3><p>Sexo, edad, educación, región, rama, tamaño de empresa e ingresos.</p></a>
+        <a class="card go" href="#territorio"><svg class="ic" aria-hidden="true"><use href="#i-nav_territorio"/></svg><h3>Tu ciudad en el mapa</h3><p>La informalidad en los 32 aglomerados urbanos de la EPH.</p></a>
+        <a class="card go" href="#ingresos"><svg class="ic" aria-hidden="true"><use href="#i-nav_ingresos"/></svg><h3>Ingresos y pobreza</h3><p>Cuánto menos ganan los asalariados informales y cuántos viven en hogares pobres.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORAR ===================== -->
+<section class="view" id="v-explorar" aria-labelledby="t-explorar">
+  <div class="band">
+    <div class="wrap">
+      <div class="head">
+        <h1 id="t-explorar">Explorar por grupo</h1>
+        <p>Elegí un corte para ver qué tan extendida está la informalidad en cada grupo y cómo cambió en el último año.</p>
+      </div>
+      <div class="controls">
+        <label class="ctl"><span>Corte</span><select id="x-dim"></select></label>
+        <div class="ctl"><span>Qué mostrar</span><div class="seg" id="x-ind"></div></div>
+        <div class="ctl"><span>Ordenar</span><div class="seg" id="x-ord"></div></div>
+        <div class="ctl"><span>Vista</span><div class="seg" id="x-view"></div></div>
+      </div>
+      <p class="insight" id="x-insight"></p>
+      <div class="legend" id="x-legend"></div>
+      <div id="x-capture" style="background:var(--bg);padding:4px 0">
+        <div class="rows" id="x-chart"></div>
+        <div class="fig bub" id="x-bub" hidden></div>
+        <p class="note" id="x-note"></p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="x-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="x-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <button class="btn" id="x-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
+        <span class="toast" id="x-toast" role="status"></span>
+      </div>
+      <details class="tbl"><summary>Ver los datos en una tabla</summary><div class="scroll" id="x-table"></div></details>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Cruces de dos características</h2>
+      <p class="muted" style="margin-top:8px;max-width:70ch">Tasa de informalidad combinando dos rasgos a la vez. Cuanto más oscuro el casillero, mayor la informalidad.</p>
+      <div class="controls" style="margin-top:16px">
+        <label class="ctl"><span>Cruce</span><select id="h-sel" class="wide"></select></label>
+      </div>
+      <p class="insight" id="h-insight"></p>
+      <div id="h-capture" style="background:var(--bg2);padding:4px 0"><div class="heat" id="h-grid"></div>
+      <div class="ramp" id="h-ramp" style="margin-top:12px"></div></div>
+      <p class="note" id="h-note"></p>
+      <div class="tools">
+        <button class="btn" id="h-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="h-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <span class="toast" id="h-toast" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERIES ===================== -->
+<section class="view" id="v-series" aria-labelledby="t-series">
+  <div class="band">
+    <div class="wrap">
+      <div class="head">
+        <h1 id="t-series">Series históricas</h1>
+        <p>La informalidad entre los asalariados se mide de forma comparable desde 2003. Para el total de ocupados, la serie del informe arranca en 2023.</p>
+      </div>
+      <div class="controls">
+        <div class="ctl"><span>Serie</span><div class="seg" id="s-ser"></div></div>
+        <label class="ctl"><span>Desde</span><select id="s-from"></select></label>
+        <label class="ctl"><span>Hasta</span><select id="s-to"></select></label>
+        <div class="ctl"><span>Atajos</span><div class="seg" id="s-pre"></div></div>
+      </div>
+      <div class="stats" id="s-stats" style="margin-bottom:22px"></div>
+      <div class="legend" id="s-legend"></div>
+      <div id="s-capture" style="background:var(--bg)"><div class="fig tall" id="s-chart"></div></div>
+      <p class="note" id="s-note"></p>
+      <div class="tools">
+        <button class="btn" id="s-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="s-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <span class="toast" id="s-toast" role="status"></span>
+      </div>
+      <details class="tbl"><summary>Ver los datos en una tabla</summary><div class="scroll" id="s-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TERRITORIO ===================== -->
+<section class="view" id="v-territorio" aria-labelledby="t-terr">
+  <div class="band">
+    <div class="wrap">
+      <div class="head">
+        <h1 id="t-terr">Aglomerados y regiones</h1>
+        <p id="ter-sub">La informalidad en los 32 aglomerados urbanos que releva la EPH. Elegí un aglomerado para ver su ficha o filtrá por región.</p>
+      </div>
+      <div class="controls">
+        <label class="ctl"><span>Aglomerado</span><select id="t-sel" class="wide"></select></label>
+        <div class="ctl"><span>Región</span><div class="chips" id="t-reg"></div></div>
+        <div class="ctl"><span>Ordenar</span><div class="seg" id="t-ord"></div></div>
+      </div>
+      <div class="tcard" id="t-card" aria-live="polite"></div>
+      <p class="insight" id="t-insight"></p>
+      <div class="mapwrap">
+        <div>
+          <div class="mapfig" id="t-map" role="img" aria-label="Mapa de Argentina con un círculo por aglomerado; el color indica la tasa de informalidad y el tamaño, la cantidad de ocupados"></div>
+          <div class="ramp" id="t-ramp"></div>
+          <p class="note">Color: tasa de informalidad 1T 2026. Tamaño: cantidad de personas ocupadas. Las posiciones del Gran Buenos Aires están separadas para que se puedan leer.</p>
+        </div>
+        <div>
+          <div class="legend"><span><i class="prev"></i><span class="pl-prev">1T 2025</span></span><span><i class="now"></i><span class="pl-now">1T 2026</span></span></div>
+          <div class="listscroll"><div class="rows" id="t-list"></div></div>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="btn" id="t-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <span class="toast" id="t-toast" role="status"></span>
+      </div>
+      <p class="note">En los aglomerados más chicos la muestra es reducida: las variaciones de un año a otro deben leerse con cautela.</p>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Por región</h2>
+      <p class="muted" style="margin-top:8px">Tasa de informalidad por región estadística de la EPH.</p>
+      <div class="legend"><span><i class="prev"></i><span class="pl-prev">1T 2025</span></span><span><i class="now"></i><span class="pl-now">1T 2026</span></span></div>
+      <div class="rows" id="t-regions"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INGRESOS Y POBREZA ===================== -->
+<section class="view" id="v-ingresos" aria-labelledby="t-ing">
+  <div class="band">
+    <div class="wrap">
+      <div class="head">
+        <h1 id="t-ing">Ingresos y pobreza</h1>
+        <p>La informalidad no solo implica falta de protección: también se asocia a ingresos más bajos y a una mayor probabilidad de vivir en un hogar pobre.</p>
+      </div>
+      <div class="grid2">
+        <div>
+          <h2>La brecha salarial de la informalidad</h2>
+          <div class="stats" id="i-gap" style="margin-top:16px"></div>
+          <div class="bills" id="i-bills" role="img"></div>
+          <p class="note" style="margin-top:0">Cada billete representa $10.000 de ingreso.</p>
+          <p class="insight" id="i-gap-txt" style="margin-top:12px"></p>
+          <p class="note">Estimación que compara asalariados con igual nivel educativo, edad, sexo, región, rama, categoría y tamaño de empresa. Espacio preparado para sumar la serie de trimestres anteriores.</p>
+        </div>
+        <div>
+          <h2>Ocupados en hogares pobres</h2>
+          <p class="muted" style="margin-top:8px">Porcentaje de trabajadores que viven en hogares bajo la línea de pobreza.</p>
+          <div class="legend"><span><i class="prev"></i><span class="pl-prev">1T 2025</span></span><span><i class="now"></i><span class="pl-now">1T 2026</span></span></div>
+          <div class="rows" id="i-pob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Qué tan lejos de la línea de pobreza</h2>
+      <p class="muted" style="margin-top:8px;max-width:70ch">Distribución de formales e informales según el ingreso de su hogar, medido en canastas básicas totales (líneas de pobreza).</p>
+      <div class="legend" id="i-int-lg"></div>
+      <div class="stk" id="i-int"></div>
+      <details class="tbl"><summary>Ver los datos en una tabla</summary><div class="scroll" id="i-int-tb"></div></details>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Informalidad por quintil de ingresos</h2>
+      <p class="muted" style="margin-top:8px">Asalariados ordenados de menores (quintil 1) a mayores ingresos (quintil 5).</p>
+      <div class="legend"><span><i class="prev"></i><span class="pl-prev">1T 2025</span></span><span><i class="now"></i><span class="pl-now">1T 2026</span></span></div>
+      <div class="rows" id="i-q"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AMERICA LATINA ===================== -->
+<section class="view" id="v-america-latina" aria-labelledby="t-al">
+  <div class="band">
+    <div class="wrap">
+      <div class="head">
+        <h1 id="t-al">Argentina en América Latina</h1>
+        <p>Tasa de informalidad en áreas urbanas de diez países de la región.</p>
+      </div>
+      <p class="insight" id="al-insight"></p>
+      <div class="almap">
+        <div><div class="mapfig" id="al-map" role="img" aria-label="Mapa de América Latina coloreado según la tasa de informalidad urbana"></div><div class="ramp" id="al-ramp"></div></div>
+        <div class="rows" id="al-chart"></div>
+      </div>
+      <p class="note">Datos del segundo trimestre de 2026, salvo Uruguay (4T 2025) y Ecuador (1T 2026). Paraguay incluye solo ocupados no agrícolas. La forma de identificar la informalidad puede diferir levemente entre países.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== METODOLOGIA ===================== -->
+<section class="view" id="v-metodologia" aria-labelledby="t-met">
+  <div class="band">
+    <div class="wrap prose">
+      <div class="head">
+        <h1 id="t-met">Metodología</h1>
+        <p>Cómo se mide la informalidad en este tablero y de dónde salen los datos.</p>
+      </div>
+      <h3>Fuente</h3>
+      <p>Encuesta Permanente de Hogares (EPH) del INDEC, que releva 31 aglomerados urbanos (32 cuando se separan la Ciudad Autónoma de Buenos Aires y los Partidos del GBA). Desde 2003 ofrece información trimestral.</p>
+      <h3>Qué se considera empleo informal</h3>
+      <dl>
+        <dt>Definición general</dt><dd>Empleo que no está alcanzado por la legislación laboral, impositiva o de la seguridad social.</dd>
+        <dt>Asalariados</dt><dd>Informales cuando su empleador no les realiza descuentos jubilatorios.</dd>
+        <dt>Patrones y cuenta propia</dt><dd>Informales cuando el emprendimiento no es una sociedad constituida y, además, no aportan a la seguridad social ni pueden emitir factura (o no se sabe y el negocio no lleva contabilidad).</dd>
+        <dt>Trabajadores sin remuneración</dt><dd>Se consideran informales en todos los casos.</dd>
+      </dl>
+      <h3>Períodos de referencia</h3>
+      <p>Las tasas generales y por categoría ocupacional corresponden al segundo trimestre de 2026. Los cortes por sexo, edad, educación, región, aglomerado, rama, tamaño de empresa, ingresos y pobreza usan el primer trimestre de 2026, porque son los microdatos más recientes disponibles al cierre del informe. Cada gráfico indica su período.</p>
+      <h3>Glosario</h3>
+      <dl>
+        <dt>Tasa de informalidad</dt><dd>Porcentaje de personas informales dentro de un grupo. Por ejemplo, 68,9% entre jóvenes de 16 a 24 años.</dd>
+        <dt>Peso en la informalidad</dt><dd>Qué parte del total de personas informales pertenece a cada grupo. Las partes suman 100%.</dd>
+        <dt>Puntos porcentuales (p.p.)</dt><dd>Diferencia entre dos porcentajes. Pasar de 42% a 45% es un aumento de 3 p.p.</dd>
+        <dt>Aglomerado</dt><dd>Área urbana que releva la EPH, que puede abarcar varias localidades (por ejemplo, Neuquén - Plottier).</dd>
+        <dt>Quintil de ingresos</dt><dd>Cada quinta parte de los asalariados ordenados según el ingreso de su ocupación principal.</dd>
+        <dt>Línea de pobreza</dt><dd>Valor de la canasta básica total que necesita un hogar. Un hogar es pobre si su ingreso no la alcanza.</dd>
+        <dt>Brecha salarial</dt><dd>Cuánto menos gana un asalariado informal que uno formal con las mismas características observables.</dd>
+      </dl>
+      <h3>Cómo leer los cambios</h3>
+      <p>La EPH es una encuesta por muestreo. Las variaciones pequeñas, sobre todo en grupos o aglomerados chicos, pueden no ser estadísticamente significativas.</p>
+      <h3>Descargar la base completa</h3>
+      <p><a href="data/informalidad.csv" download id="m-csv">informalidad.csv</a> contiene todos los datos del tablero en formato largo, separado por punto y coma. El diccionario de variables está en el archivo LEEME del repositorio.</p>
+      <h3>Cómo citar</h3>
+      <p class="cite" id="cite">EDIL (2026). Panorama del empleo informal y la pobreza laboral. Tablero de datos, informe de septiembre de 2026. Instituto Interdisciplinario de Economía Política (IIEP), UBA-CONICET.</p>
+      <h3>Equipo</h3>
+      <dl>
+        <dt>Coordinación</dt><dd>Roxana Maurizio y Luis Beccaria</dd>
+        <dt>Colaboración</dt><dd>Antonia Chicaiza y Sol Catania</dd>
+        <dt>Difusión</dt><dd>Tomás Álvarez, Antonia Chicaiza y Vanesa Sangoi</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET</div>
+    <div><b>Seguinos</b><br><a href="https://x.com/edil_iiep">X: @edil_iiep</a><br><a href="https://www.instagram.com/edil_iiep">Instagram: @edil_iiep</a></div>
+    <div><b>Más información</b><br><a href="https://economicas.uba.ar/iiep/edil">economicas.uba.ar/iiep/edil</a><br><a id="f-pdf" href="https://economicas.uba.ar/iiep/wp-content/uploads/Informe-Informalidad-Sep.pdf">Informe completo (PDF)</a></div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="../assets/vendor/d3.min.js"></script>
+<script src="../assets/vendor/html-to-image.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
